@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.env
+
+# Run outputs (regenerate with `routebench all`); the committed report lives in reports/
+runs/

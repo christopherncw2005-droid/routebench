@@ -1,0 +1,66 @@
+# Model settings for RouteBench.
+#
+# Each run uses two tiers: a cheap "small" model and a stronger "large" model.
+# The routing strategies decide which tier answers each prompt.
+#
+# backend = "simulated"  -> no API calls; behaviour comes from the [*.sim] tables below.
+# backend = "openai"     -> any OpenAI-compatible chat completions API
+#                           (OpenAI, OpenRouter, Groq, Together, a local Ollama server, ...).
+#                           Set the API key in the environment variable named by api_key_env.
+#
+# Prices are USD per 1 million tokens and are used to compute cost for every backend.
+
+[small]
+backend = "simulated"
+name = "sim-small"
+price_input_per_m = 0.15
+price_output_per_m = 0.60
+timeout_s = 20
+
+# Used only when backend = "openai"
+base_url = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+api_key_env = "OPENAI_API_KEY"
+
+[small.sim]
+# Probability of a correct answer by category and difficulty [easy, medium, hard].
+skill.math = [0.92, 0.66, 0.34]
+skill.extraction = [0.94, 0.80, 0.58]
+skill.classification = [0.95, 0.86, 0.68]
+skill.factual_qa = [0.88, 0.72, 0.50]
+skill.reasoning = [0.85, 0.52, 0.26]
+# When an answer is wrong, the share that is also badly formatted (detectable without the reference).
+malformed_share = 0.45
+error_rate = 0.010            # provider errors (rate limits, 5xx)
+latency_base_ms = 280
+latency_per_output_token_ms = 7
+latency_sigma = 0.30          # lognormal noise
+slow_tail_rate = 0.02         # share of requests hit by a slow tail
+slow_tail_multiplier = 4.0
+output_tokens_mean = 60
+
+[large]
+backend = "simulated"
+name = "sim-large"
+price_input_per_m = 3.00
+price_output_per_m = 15.00
+timeout_s = 30
+
+base_url = "https://api.openai.com/v1"
+model = "gpt-4o"
+api_key_env = "OPENAI_API_KEY"
+
+[large.sim]
+skill.math = [0.99, 0.93, 0.80]
+skill.extraction = [0.98, 0.95, 0.88]
+skill.classification = [0.97, 0.94, 0.88]
+skill.factual_qa = [0.96, 0.91, 0.80]
+skill.reasoning = [0.97, 0.86, 0.70]
+malformed_share = 0.25
+error_rate = 0.012
+latency_base_ms = 650
+latency_per_output_token_ms = 22
+latency_sigma = 0.30
+slow_tail_rate = 0.02
+slow_tail_multiplier = 3.0
+output_tokens_mean = 85

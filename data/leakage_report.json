@@ -1,0 +1,11 @@
+{
+  "n_train": 216,
+  "n_test": 144,
+  "exact_overlap": [],
+  "near_duplicates_by_category": {
+    "math": 1,
+    "classification": 9,
+    "reasoning": 7
+  },
+  "near_dup_threshold": 0.9
+}
